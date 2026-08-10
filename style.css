@@ -1,0 +1,822 @@
+:root {
+    --red: #ef233c;
+    --red-dark: #650b18;
+
+    --blue: #1677ff;
+    --blue-dark: #03162f;
+
+    --glass: rgba(255, 255, 255, .11);
+    --border: rgba(255, 255, 255, .18);
+
+    --text: #ffffff;
+    --muted: #ffd0d0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+
+    font-family: Inter, sans-serif;
+
+    color: var(--text);
+
+    background:
+        radial-gradient(circle at 15% 10%,
+            #8d1728 0,
+            transparent 32%),
+        linear-gradient(135deg,
+            #250406,
+            #650b18 55%,
+            #260406);
+
+    overflow-x: hidden;
+
+    transition:
+        background .7s ease;
+}
+
+body.medicine-mode {
+    background:
+        radial-gradient(circle at 15% 10%,
+            #1684ff 0,
+            transparent 35%),
+        linear-gradient(135deg,
+            #03162f,
+            #0757a8 55%,
+            #03162f);
+
+    --muted: #cde7ff;
+}
+
+.bg-grid {
+    position: fixed;
+    inset: 0;
+
+    pointer-events: none;
+
+    opacity: .12;
+
+    background-image:
+        linear-gradient(rgba(255, 255, 255, .2) 1px,
+            transparent 1px),
+        linear-gradient(90deg,
+            rgba(255, 255, 255, .2) 1px,
+            transparent 1px);
+
+    background-size: 48px 48px;
+}
+
+.orb {
+    position: fixed;
+
+    width: 280px;
+    height: 280px;
+
+    border-radius: 50%;
+
+    filter: blur(50px);
+
+    opacity: .25;
+
+    pointer-events: none;
+}
+
+.orb1 {
+    background: #ff334f;
+
+    top: 10%;
+    right: -100px;
+}
+
+.orb2 {
+    background: #00d9ff;
+
+    bottom: -100px;
+    left: -100px;
+}
+
+.glass {
+    background: var(--glass);
+
+    border: 1px solid var(--border);
+
+    backdrop-filter: blur(18px);
+
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, .22);
+}
+
+
+/* NAVIGATION */
+
+.nav {
+    position: sticky;
+
+    top: 14px;
+
+    z-index: 20;
+
+    max-width: 1180px;
+
+    margin: 14px auto;
+
+    padding: 12px 16px;
+
+    border-radius: 22px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+}
+
+.brand {
+    color: white;
+
+    text-decoration: none;
+
+    display: flex;
+
+    gap: 10px;
+
+    align-items: center;
+
+    font-weight: 800;
+
+    font-size: 18px;
+}
+
+.brand small {
+    display: block;
+
+    font-size: 10px;
+
+    opacity: .65;
+
+    letter-spacing: 2px;
+}
+
+.brand-icon {
+    display: grid;
+
+    place-items: center;
+
+    width: 38px;
+    height: 38px;
+
+    border-radius: 12px;
+
+    background: white;
+
+    color: var(--red);
+
+    font-size: 24px;
+}
+
+.nav-actions {
+    display: flex;
+
+    gap: 10px;
+
+    align-items: center;
+}
+
+.mode-btn,
+.wa,
+.primary,
+.secondary,
+.submit,
+.ai button {
+    border: 0;
+
+    border-radius: 13px;
+
+    padding: 11px 15px;
+
+    font-weight: 800;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    color: white;
+}
+
+.mode-btn {
+    background: rgba(255, 255, 255, .12);
+
+    border: 1px solid var(--border);
+}
+
+.wa {
+    background: #16a34a;
+}
+
+
+/* HERO */
+
+.hero {
+    max-width: 1180px;
+
+    margin: 70px auto 80px;
+
+    min-height: 560px;
+
+    display: grid;
+
+    grid-template-columns:
+        1.1fr .9fr;
+
+    align-items: center;
+
+    gap: 30px;
+
+    padding: 30px;
+}
+
+.pill {
+    display: inline-block;
+
+    padding: 9px 12px;
+
+    border-radius: 999px;
+
+    background: rgba(255, 255, 255, .1);
+
+    border: 1px solid var(--border);
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    letter-spacing: 1px;
+}
+
+.hero h1 {
+    font-family:
+        "Plus Jakarta Sans";
+
+    font-size:
+        clamp(48px, 7vw, 88px);
+
+    line-height: .98;
+
+    margin: 22px 0;
+}
+
+.hero h1 span {
+    background: linear-gradient(90deg, #fff, #ffb3b3);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    max-width: 620px;
+
+    color: var(--muted);
+
+    font-size: 18px;
+
+    line-height: 1.7;
+}
+
+.hero-buttons {
+    display: flex;
+
+    gap: 12px;
+
+    margin: 25px 0;
+}
+
+.primary {
+    background:
+        linear-gradient(135deg,
+            #fff,
+            #ffd9d9);
+
+    color: #a20d22;
+}
+
+.secondary {
+    border: 1px solid var(--border);
+
+    background: var(--glass);
+}
+
+.stats {
+    display: flex;
+
+    gap: 35px;
+
+    margin-top: 35px;
+}
+
+.stats b {
+    font-size: 25px;
+}
+
+.stats small {
+    display: block;
+
+    color: var(--muted);
+
+    margin-top: 4px;
+}
+
+
+/* MEDICAL CARD */
+
+.hero-art {
+    display: grid;
+
+    place-items: center;
+}
+
+.medical-card {
+    width: min(390px, 90vw);
+
+    height: 430px;
+
+    border-radius: 40px;
+
+    position: relative;
+
+    overflow: hidden;
+
+    padding: 35px;
+
+    transform: rotate(3deg);
+}
+
+.medical-card:before {
+    content: "";
+
+    position: absolute;
+
+    inset: 35px;
+
+    border: 1px solid rgba(255, 255, 255, .15);
+
+    border-radius: 30px;
+}
+
+.hospital-icon {
+    font-size: 130px;
+
+    position: absolute;
+
+    top: 60px;
+    left: 90px;
+}
+
+.cross {
+    position: absolute;
+
+    top: 85px;
+    right: 80px;
+
+    font-size: 45px;
+
+    color: #ff6a7c;
+}
+
+.tablet {
+    font-size: 100px;
+
+    position: absolute;
+
+    bottom: 90px;
+    right: 65px;
+
+    transform: rotate(-20deg);
+}
+
+.pulse {
+    position: absolute;
+
+    bottom: 80px;
+    left: 40px;
+
+    width: 170px;
+    height: 70px;
+
+    border-bottom:
+        4px solid white;
+}
+
+.medical-card h3 {
+    position: absolute;
+
+    bottom: 38px;
+    left: 38px;
+
+    font-size: 25px;
+}
+
+.medical-card p {
+    position: absolute;
+
+    bottom: 15px;
+    left: 38px;
+}
+
+
+/* SECTIONS */
+
+.section {
+    max-width: 1100px;
+
+    margin: auto;
+
+    padding: 90px 24px;
+}
+
+.section-title {
+    display: flex;
+
+    gap: 18px;
+
+    align-items: center;
+
+    margin-bottom: 28px;
+}
+
+.section-title>span {
+    font-weight: 800;
+
+    opacity: .5;
+}
+
+.section-title p {
+    font-size: 11px;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 6px;
+
+    color: var(--muted);
+}
+
+.section-title h2 {
+    font-size: 38px;
+
+    margin: 0;
+
+    font-family:
+        "Plus Jakarta Sans";
+}
+
+
+/* BOOKING */
+
+.booking {
+    border-radius: 28px;
+
+    padding: 28px;
+}
+
+.booking form {
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 18px;
+}
+
+.field label {
+    display: block;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    margin-bottom: 7px;
+
+    color: var(--muted);
+}
+
+input,
+select {
+    width: 100%;
+
+    padding: 15px;
+
+    border-radius: 13px;
+
+    border: 1px solid var(--border);
+
+    background: rgba(0, 0, 0, .18);
+
+    color: white;
+
+    outline: none;
+}
+
+select option {
+    color: black;
+}
+
+.submit {
+    background:
+        linear-gradient(135deg,
+            #fff,
+            #ffc2c9);
+
+    color: #9f1025;
+
+    grid-column: 1 / -1;
+}
+
+.result {
+    margin-top: 18px;
+
+    padding: 18px;
+
+    border-radius: 18px;
+
+    background:
+        rgba(255, 255, 255, .12);
+}
+
+.hidden {
+    display: none;
+}
+
+.token {
+    font-size: 42px;
+
+    font-weight: 900;
+}
+
+
+/* HOSPITALS */
+
+.hospital-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 18px;
+}
+
+.hospital-card {
+    padding: 22px;
+
+    border-radius: 22px;
+
+    transition: .3s;
+}
+
+.hospital-card:hover {
+    transform:
+        translateY(-7px);
+
+    background:
+        rgba(255, 255, 255, .16);
+}
+
+.hospital-card h3 {
+    margin-bottom: 8px;
+}
+
+.hospital-card p {
+    color: var(--muted);
+
+    font-size: 13px;
+
+    line-height: 1.5;
+}
+
+.card-actions {
+    display: flex;
+
+    gap: 8px;
+
+    flex-wrap: wrap;
+}
+
+.card-actions a {
+    color: white;
+
+    text-decoration: none;
+
+    border: 1px solid var(--border);
+
+    padding: 9px 12px;
+
+    border-radius: 10px;
+
+    font-size: 12px;
+}
+
+
+/* MEDICINE */
+
+.medicine {
+    display: grid;
+
+    grid-template-columns:
+        .7fr 1.3fr;
+
+    gap: 20px;
+
+    align-items: start;
+
+    border-radius: 28px;
+
+    padding: 28px;
+}
+
+.big-pill {
+    font-size: 75px;
+}
+
+.medicine form {
+    display: grid;
+
+    grid-template-columns:
+        1fr 150px;
+
+    gap: 10px;
+}
+
+.medicine form button {
+    grid-column: 1 / -1;
+}
+
+.reminder {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 12px;
+
+    margin-top: 10px;
+
+    background:
+        rgba(255, 255, 255, .08);
+
+    border-radius: 12px;
+}
+
+
+/* AI */
+
+.ai {
+    display: flex;
+
+    gap: 20px;
+
+    border-radius: 28px;
+
+    padding: 28px;
+}
+
+.robot {
+    font-size: 65px;
+}
+
+.chat {
+    flex: 1;
+}
+
+.chat>div {
+    padding: 15px;
+
+    border-radius: 15px;
+
+    background:
+        rgba(0, 0, 0, .15);
+
+    line-height: 1.6;
+}
+
+.chat form {
+    display: flex;
+
+    gap: 10px;
+
+    margin-top: 12px;
+}
+
+.chat button {
+    background: white;
+
+    color: #1253a4;
+}
+
+
+/* WHATSAPP */
+
+.floating-wa {
+    position: fixed;
+
+    right: 22px;
+    bottom: 22px;
+
+    width: 60px;
+    height: 60px;
+
+    border-radius: 50%;
+
+    display: grid;
+
+    place-items: center;
+
+    background: #16a34a;
+
+    color: white;
+
+    text-decoration: none;
+
+    font-size: 28px;
+
+    box-shadow:
+        0 10px 30px #0008;
+
+    z-index: 30;
+
+    animation: bounce 2.5s infinite;
+}
+
+@keyframes bounce {
+    50% {
+        transform:
+            translateY(-8px);
+    }
+}
+
+footer {
+    text-align: center;
+
+    padding: 45px 20px;
+
+    color: var(--muted);
+
+    font-size: 12px;
+}
+
+
+/* MOBILE */
+
+@media(max-width:800px) {
+
+    .nav {
+        margin: 8px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+
+        margin-top: 25px;
+    }
+
+    .hero-art {
+        order: -1;
+    }
+
+    .medical-card {
+        height: 330px;
+    }
+
+    .hospital-grid,
+    .booking form,
+    .medicine {
+        grid-template-columns: 1fr;
+    }
+
+    .section {
+        padding: 65px 18px;
+    }
+
+    .section-title h2 {
+        font-size: 30px;
+    }
+
+    .hero h1 {
+        font-size: 54px;
+    }
+
+    .ai {
+        flex-direction: column;
+    }
+
+    .medicine form {
+        grid-template-columns: 1fr;
+    }
+}
